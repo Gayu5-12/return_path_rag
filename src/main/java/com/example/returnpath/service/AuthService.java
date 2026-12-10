@@ -22,12 +22,13 @@ public class AuthService {
         this.userRepository = userRepository;
     }
 
-    // USER SIGNUP
+    // CUSTOMER SIGNUP
     public AuthResponse signup(SignupRequest request) {
 
         if (request.getName() == null || request.getName().isBlank()
                 || request.getEmail() == null || request.getEmail().isBlank()
                 || request.getPassword() == null || request.getPassword().isBlank()) {
+
             throw new IllegalArgumentException("All fields are required");
         }
 
@@ -43,11 +44,12 @@ public class AuthService {
         }
 
         User user = new User();
+
         user.setName(request.getName().trim());
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        // Public signup can create USER accounts only
+        // Public registration always creates USER accounts
         user.setRole("USER");
 
         User savedUser = userRepository.save(user);
@@ -56,12 +58,38 @@ public class AuthService {
                 savedUser.getId(),
                 savedUser.getName(),
                 savedUser.getEmail(),
+                "USER",
                 "Registration successful"
         );
     }
 
-    // USER LOGIN
+    // COMMON LOGIN FOR ADMIN AND USER
+    public AuthResponse login(LoginRequest request) {
+
+        User user = validateCredentials(request);
+
+        String role = user.getRole();
+
+        if (role == null ||
+                (!"USER".equalsIgnoreCase(role)
+                && !"ADMIN".equalsIgnoreCase(role))) {
+
+            throw new IllegalArgumentException(
+                    "Invalid account role. Please contact administrator.");
+        }
+
+        return new AuthResponse(
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                role.toUpperCase(),
+                "Login successful"
+        );
+    }
+
+    // OLD USER LOGIN METHOD - KEPT FOR COMPATIBILITY
     public AuthResponse userLogin(LoginRequest request) {
+
         User user = validateCredentials(request);
 
         if (!"USER".equalsIgnoreCase(user.getRole())) {
@@ -73,12 +101,14 @@ public class AuthService {
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
+                "USER",
                 "User login successful"
         );
     }
 
-    // ADMIN LOGIN
+    // OLD ADMIN LOGIN METHOD - KEPT FOR COMPATIBILITY
     public AuthResponse adminLogin(LoginRequest request) {
+
         User user = validateCredentials(request);
 
         if (!"ADMIN".equalsIgnoreCase(user.getRole())) {
@@ -90,6 +120,7 @@ public class AuthService {
                 user.getId(),
                 user.getName(),
                 user.getEmail(),
+                "ADMIN",
                 "Admin login successful"
         );
     }
@@ -100,6 +131,7 @@ public class AuthService {
         if (request.getEmail() == null || request.getEmail().isBlank()
                 || request.getPassword() == null
                 || request.getPassword().isBlank()) {
+
             throw new IllegalArgumentException(
                     "Email and password are required");
         }
@@ -112,7 +144,9 @@ public class AuthService {
                                 "Invalid email or password"));
 
         if (!passwordEncoder.matches(
-                request.getPassword(), user.getPassword())) {
+                request.getPassword(),
+                user.getPassword())) {
+
             throw new IllegalArgumentException(
                     "Invalid email or password");
         }

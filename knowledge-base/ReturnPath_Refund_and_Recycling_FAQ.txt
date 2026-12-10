@@ -1,0 +1,17 @@
+ReturnPath Refund Processing & Sustainability Recycling FAQ
+==========================================================
+
+1. When are refunds issued?
+Refunds are initiated automatically once a return reaches COMPLETED status after warehouse inspection.
+- Credit/Debit Card & UPI refunds: 3 to 5 business days after approval.
+- NetBanking refunds: 5 to 7 business days.
+- ReturnPath Store Credit: Instant upon inspection completion.
+
+2. How does ReturnPath handle e-waste and damaged batteries?
+Items graded as Grade D (Non-Functional) or containing swollen lithium-ion batteries must never be
+placed in general waste. ReturnPath partners with ISO-14001 certified recyclers to recover precious
+metals, plastics, and battery cells safely.
+
+3. What if a pickup is missed?
+Pickup partners attempt doorstep collection up to 3 times. If all 3 attempts fail, the return request
+is placed on hold and the customer can reschedule from the Customer Portal.

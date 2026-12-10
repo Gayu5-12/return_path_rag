@@ -5,12 +5,14 @@ import com.example.returnpath.entity.ReturnRequest;
 import com.example.returnpath.service.ReturnService;
 
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/api/returns")
 public class ReturnController {
+
+    // Keep your existing methods here
 
     private final ReturnService returnService;
 

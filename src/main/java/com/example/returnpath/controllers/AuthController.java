@@ -23,7 +23,19 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // USER SIGNUP
+    // COMMON LOGIN FOR BOTH USER AND ADMIN
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        try {
+            AuthResponse response = authService.login(request);
+            return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", e.getMessage()));
+        }
+    }
+
+    // CUSTOMER SIGNUP
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody SignupRequest request) {
         try {
@@ -31,28 +43,6 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest()
-                    .body(Map.of("message", e.getMessage()));
-        }
-    }
-
-    // USER LOGIN
-    @PostMapping("/user-login")
-    public ResponseEntity<?> userLogin(@RequestBody LoginRequest request) {
-        try {
-            return ResponseEntity.ok(authService.userLogin(request));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("message", e.getMessage()));
-        }
-    }
-
-    // ADMIN LOGIN
-    @PostMapping("/admin-login")
-    public ResponseEntity<?> adminLogin(@RequestBody LoginRequest request) {
-        try {
-            return ResponseEntity.ok(authService.adminLogin(request));
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of("message", e.getMessage()));
         }
     }
